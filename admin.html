@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | NYOTA FUNDS</title>
+<style>
+body { font-family:Arial,sans-serif; background:#f0f4f7; padding:20px; margin:0; }
+h2 { text-align:center; margin-bottom:20px; }
+table { width:100%; border-collapse:collapse; max-width:800px; margin:0 auto; }
+th, td { padding:12px; border:1px solid #ccc; text-align:center; font-size:16px; }
+th { background:#3498db; color:white; }
+.approve-btn { padding:8px 15px; border:none; border-radius:6px; background:#27ae60; color:white; cursor:pointer; }
+.approve-btn:hover { background:#1e8449; }
+</style>
+</head>
+<body>
+<h2>Admin Panel - Pending Awards</h2>
+<table id="userTable">
+<tr>
+<th>Name</th><th>Phone</th><th>Age</th><th>Location</th><th>Purpose</th><th>Fee</th><th>Award</th><th>Transaction ID</th><th>Action</th>
+</tr>
+<tr>
+<td id="fullName"></td>
+<td id="phone"></td>
+<td id="age"></td>
+<td id="location"></td>
+<td id="purpose"></td>
+<td id="fee"></td>
+<td id="award"></td>
+<td id="tx"></td>
+<td><button class="approve-btn" onclick="approve()">Approve</button></td>
+</tr>
+</table>
+<script>
+document.getElementById('fullName').textContent = localStorage.getItem('fullName') || '';
+document.getElementById('phone').textContent = localStorage.getItem('phone') || '';
+document.getElementById('age').textContent = localStorage.getItem('age') || '';
+document.getElementById('location').textContent = localStorage.getItem('location') || '';
+document.getElementById('purpose').textContent = localStorage.getItem('purpose') || '';
+document.getElementById('fee').textContent = localStorage.getItem('registrationFee') || '';
+document.getElementById('award').textContent = localStorage.getItem('Amount You Receive') || '';
+document.getElementById('tx').textContent = localStorage.getItem('transactionId') || '';
+
+function approve(){
+  alert("Award Approved for " + localStorage.getItem('fullName'));
+  localStorage.setItem('awardStatus','approved');
+}
+</script>
+</body>
+</html>
